@@ -56,10 +56,9 @@
 			}
 
 			$item.attr('data-iftp-methods-processed', '1');
-			$input.parent().hide();
 
 			const $container = $('<div class="iftp-ff-methods-wrapper"></div>');
-			$input.parent().after($container);
+			replaceFieldInput($item, $input, $container);
 
 
 			inFlightKey = null;
@@ -232,6 +231,26 @@
 		return $('input[placeholder="' + placeholder + '"]');
 	}
 
+	/**
+	 * Hides the placeholder input of a feed field and shows a control in its place.
+	 *
+	 * Fluent Forms 6 gets the control at the end of the Element UI form item. Fluent
+	 * Forms 7 gets it next to the input wrapper, inside the schema field.
+	 *
+	 * @param {jQuery} $item    The feed field wrapper.
+	 * @param {jQuery} $input   The placeholder input.
+	 * @param {jQuery} $control The control to show.
+	 */
+	function replaceFieldInput($item, $input, $control) {
+		if ($item.is('.el-form-item')) {
+			$item.find('.el-input').hide();
+			$item.append($control);
+			return;
+		}
+
+		$input.parent().hide().after($control);
+	}
+
 
 
 	function onActivateMethod() {
@@ -292,13 +311,12 @@
 			}
 
 			$item.attr('data-iftp-default-processed', '1');
-			$input.parent().hide();
 
 			const savedVal = $input.val() || '';
 			const $select = $(
 				'<select class="iftp-ff-default-select el-input__inner"></select>'
 			);
-			$input.parent().after($select);
+			replaceFieldInput($item, $input, $select);
 
 			populateDefaultMethodSelect($select, methodsData, savedVal);
 
