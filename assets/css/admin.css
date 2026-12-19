@@ -200,3 +200,42 @@
 }
 
 /* Backward compat: default badge containing ifthenpay gets brand treatment via JS class swap */
+
+/*
+ * Fluent Forms 7 resets the borders and the select appearance of every
+ * element inside its app root (#fluentform_modern_mount). The ID selector
+ * of that reset is stronger than the class selectors above, so restore
+ * the plugin's borders and the native select inside that root.
+ */
+#fluentform_modern_mount .iftp-ff-methods-list,
+#fluentform_modern_mount .iftp-ff-methods-loading,
+#fluentform_modern_mount .iftp-ff-default-select {
+    border: 1px solid #dcdfe6;
+}
+
+/* The Fluent Forms 7 reset sets the select border width with !important. */
+#fluentform_modern_mount .iftp-ff-default-select {
+    border-width: 1px !important;
+    appearance: auto;
+}
+
+#fluentform_modern_mount .iftp-ff-default-select:focus {
+    border-color: #1a7efb;
+}
+
+#fluentform_modern_mount .iftp-ff-method-item {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+#fluentform_modern_mount .iftp-ff-method-item:last-child {
+    border-bottom: none;
+}
+
+#fluentform_modern_mount .iftp-ff-spinner {
+    border: 2px solid #dcdfe6;
+    border-top-color: #1a7efb;
+}
+
+#fluentform_modern_mount .iftp-ff-activate-btn {
+    border-width: 1px;
+}
