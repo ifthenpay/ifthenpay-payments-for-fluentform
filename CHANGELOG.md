@@ -4,10 +4,9 @@ All notable changes to this project will be documented in this file.
 
 The format loosely follows Keep a Changelog recommendations.
 
-## [1.0.1] - 2026-12-21
+## v1.0.1 - 2026-12-21
 
 ### Added
-- Compatibility with Fluent Forms 7 (payment methods table and default method selector).
 - Support for the ifthenpay dark logo variant (`SmallImageUrlDark`) of each payment method, shown automatically on the Fluent Forms dark theme.
 
 ### Changed
@@ -15,7 +14,12 @@ The format loosely follows Keep a Changelog recommendations.
 - Admin script refactored to detect fields in both Fluent Forms 6 and 7.
 - Updated WordPress.org screenshots.
 
-## [1.0.0] - 2026-07-16
+### Fixed
+- Compatibility with Fluent Forms 7 payment methods table and default method selector (thanks to @s3rgiosan in #4).
+- Payload class namespace and file path to follow PSR-4 standards (thanks to @s3rgiosan in #5).
+- Light and dark mode UI styling compatibility adjustments for Fluent Forms 7.
+
+## v1.0.0 - 2026-07-16
 
 - Initial stable release.
 

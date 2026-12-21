@@ -205,11 +205,13 @@ No raw card or bank details are stored.
 
 = 1.0.1 =
 
-* Added compatibility with Fluent Forms 7 (payment methods table and default method selector).
 * Added support for the ifthenpay dark logo variant of each payment method, shown automatically on the Fluent Forms dark theme.
-* Improved admin styling so it follows the Fluent Forms 7 light and dark themes.
-* Refactored the admin script to detect fields in both Fluent Forms 6 and 7.
+* Changed admin styling to follow the Fluent Forms 7 light and dark themes (borders, checkboxes, select, and activate button).
+* Changed admin script to detect fields in both Fluent Forms 6 and 7.
 * Updated WordPress.org screenshots.
+* Fixed compatibility with Fluent Forms 7 payment methods table and default method selector (thanks to @s3rgiosan in #4).
+* Fixed payload class namespace and file path to follow PSR-4 standards (thanks to @s3rgiosan in #5).
+* Fixed light and dark mode UI styling compatibility adjustments for Fluent Forms 7.
 
 = 1.0.0 =
 
