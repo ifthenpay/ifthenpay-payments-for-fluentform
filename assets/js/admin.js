@@ -39,32 +39,49 @@
 
 
 
+	// Fluent Forms 6 wraps a field in .el-form-item, 7 in [data-test^="schema-field-"].
+	const FIELD_SELECTOR = '.el-form-item, [data-test^="schema-field-"]';
+
+	function findInputByPlaceholder(placeholder) {
+		return $('input').filter(function () {
+			return $(this).attr('placeholder') === placeholder;
+		});
+	}
+
+	function fieldOf($input) {
+		return $input.closest(FIELD_SELECTOR);
+	}
+
+	// Hides the original text input and puts $control where it was.
+	function replaceInput($input, $control) {
+		const $field = fieldOf($input);
+		const $elInput = $input.closest('.el-input');
+		if ($elInput.length) {
+			$elInput.hide();
+			$field.append($control);
+			return;
+		}
+		const $box = $input.parent();
+		$box.hide();
+		$box.after($control);
+	}
+
 	function tryInitMethodsTable() {
 		if (!iftpFfAdmin || !iftpFfAdmin.methodsConfigPlaceholder) {
 			return;
 		}
 
-		$('.el-form-item').each(function () {
-			const $item = $(this);
-			if ($item.attr('data-iftp-methods-processed') === '1') {
-				return;
-			}
-
-			const $input = $item.find('.el-input__inner').filter(function () {
-				return (
-					$(this).attr('placeholder') ===
-					iftpFfAdmin.methodsConfigPlaceholder
-				);
-			});
-			if (!$input.length) {
+		findInputByPlaceholder(iftpFfAdmin.methodsConfigPlaceholder).each(function () {
+			const $input = $(this);
+			const $item = fieldOf($input);
+			if (!$item.length || $item.attr('data-iftp-methods-processed') === '1') {
 				return;
 			}
 
 			$item.attr('data-iftp-methods-processed', '1');
-			$item.find('.el-input').hide();
 
 			const $container = $('<div class="iftp-ff-methods-wrapper"></div>');
-			$item.append($container);
+			replaceInput($input, $container);
 
 
 			inFlightKey = null;
@@ -101,10 +118,8 @@
 		if (!$item) {
 			return;
 		}
-		const $input = $item.find(
-			'.el-input__inner[placeholder="' +
-				iftpFfAdmin.methodsConfigPlaceholder +
-				'"]'
+		const $input = findInputByPlaceholder(
+			iftpFfAdmin.methodsConfigPlaceholder
 		);
 		const $container = $item.find('.iftp-ff-methods-wrapper');
 		if (!$container.length) {
@@ -229,20 +244,10 @@
 	}
 
 	function findMethodsTableItem() {
-		let found = null;
-		$('.el-form-item').each(function () {
-			if (
-				$(this).find(
-					'.el-input__inner[placeholder="' +
-						iftpFfAdmin.methodsConfigPlaceholder +
-						'"]'
-				).length
-			) {
-				found = $(this);
-				return false;
-			}
-		});
-		return found;
+		const $field = fieldOf(
+			findInputByPlaceholder(iftpFfAdmin.methodsConfigPlaceholder)
+		).first();
+		return $field.length ? $field : null;
 	}
 
 
@@ -297,30 +302,20 @@
 			return;
 		}
 
-		$('.el-form-item').each(function () {
-			const $item = $(this);
-			if ($item.attr('data-iftp-default-processed') === '1') {
-				return;
-			}
-
-			const $input = $item.find('.el-input__inner').filter(function () {
-				return (
-					$(this).attr('placeholder') ===
-					iftpFfAdmin.defaultMethodPlaceholder
-				);
-			});
-			if (!$input.length) {
+		findInputByPlaceholder(iftpFfAdmin.defaultMethodPlaceholder).each(function () {
+			const $input = $(this);
+			const $item = fieldOf($input);
+			if (!$item.length || $item.attr('data-iftp-default-processed') === '1') {
 				return;
 			}
 
 			$item.attr('data-iftp-default-processed', '1');
-			$item.find('.el-input').hide();
 
 			const savedVal = $input.val() || '';
 			const $select = $(
 				'<select class="iftp-ff-default-select el-input__inner"></select>'
 			);
-			$item.append($select);
+			replaceInput($input, $select);
 
 			populateDefaultMethodSelect($select, methodsData, savedVal);
 
@@ -331,9 +326,7 @@
 	}
 
 	function updateDefaultMethodSelect(methods) {
-		const $item = $(
-			'.el-form-item[data-iftp-default-processed="1"]'
-		).first();
+		const $item = $('[data-iftp-default-processed="1"]').first();
 		if (!$item.length) {
 			return;
 		}
@@ -343,10 +336,8 @@
 			return;
 		}
 
-		const $input = $item.find(
-			'.el-input__inner[placeholder="' +
-				iftpFfAdmin.defaultMethodPlaceholder +
-				'"]'
+		const $input = findInputByPlaceholder(
+			iftpFfAdmin.defaultMethodPlaceholder
 		);
 		const currentVal = $select.val() || $input.val() || '';
 
@@ -390,9 +381,7 @@
 		if (!suggestedDefault) {
 			return;
 		}
-		const $item = $(
-			'.el-form-item[data-iftp-default-processed="1"]'
-		).first();
+		const $item = $('[data-iftp-default-processed="1"]').first();
 		if (!$item.length) {
 			return;
 		}
@@ -401,10 +390,8 @@
 			return;
 		}
 		if ($select.find('option[value="' + suggestedDefault + '"]').length) {
-			const $input = $item.find(
-				'.el-input__inner[placeholder="' +
-					iftpFfAdmin.defaultMethodPlaceholder +
-					'"]'
+			const $input = findInputByPlaceholder(
+				iftpFfAdmin.defaultMethodPlaceholder
 			);
 			$select.val(suggestedDefault);
 			syncVueInput($input, suggestedDefault);
@@ -419,6 +406,16 @@
 		if (!$methodsItem) {
 			return '';
 		}
+
+		// Fluent Forms 7: Element Plus select, the chosen label is in a span.
+		const $gw7 = $('[data-test="schema-field-gateway_key"]').first();
+		if ($gw7.length) {
+			return (
+				$gw7.find('.el-select__placeholder').first().text() || ''
+			).trim();
+		}
+
+		// Fluent Forms 6: the select renders as an .el-input__inner.
 		const $gwItem = $methodsItem.prevAll('.el-form-item').first();
 		if (!$gwItem.length) {
 			return '';
