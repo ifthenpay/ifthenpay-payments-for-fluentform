@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace ifthenpay\FluentForm;
+namespace ifthenpay\FluentForm\Api;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die( 'Are you sure?' );
 }
 
-final class ifthenpayPayload {
+final class IfthenpayPayload {
 
 	public static function build_pay_by_link_payload( array $entry, array $submission_data, array $form_info, string $return_token = '' ): array {
 		if ( empty( $entry['id'] ) || empty( $submission_data['payment_amount'] ) || empty( $form_info['pay_methods'] ) ) {
