@@ -4,7 +4,7 @@ Tags: fluentforms, ifthenpay, payment, mbway, multibanco, payshop
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Requires Plugins: fluentform
@@ -203,6 +203,14 @@ No raw card or bank details are stored.
 
 == Changelog ==
 
+= 1.0.1 =
+
+* Added compatibility with Fluent Forms 7 (payment methods table and default method selector).
+* Added support for the ifthenpay dark logo variant of each payment method, shown automatically on the Fluent Forms dark theme.
+* Improved admin styling so it follows the Fluent Forms 7 light and dark themes.
+* Refactored the admin script to detect fields in both Fluent Forms 6 and 7.
+* Updated WordPress.org screenshots.
+
 = 1.0.0 =
 
 * Initial release.
@@ -212,6 +220,10 @@ No raw card or bank details are stored.
 * Automatic payment callbacks.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+
+Adds Fluent Forms 7 compatibility and dark theme logos. Open your ifthenpay feed settings after updating and check that your payment methods are still selected.
 
 = 1.0.0 =
 

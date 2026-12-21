@@ -200,3 +200,127 @@
 }
 
 /* Backward compat: default badge containing ifthenpay gets brand treatment via JS class swap */
+
+/* Fluent Forms 7 resets every border inside #fluentform_modern_mount and has a
+   light/dark theme, so I restore my borders there and take colours from its
+   own --ff-* variables, which switch with the theme. */
+#fluentform_modern_mount {
+    --iftp-ff-line: rgb(var(--ff-stroke-soft-rgb));
+    --iftp-ff-surface: rgb(var(--ff-surface-weak25-rgb));
+    --iftp-ff-muted: rgb(var(--ff-ink-muted-rgb));
+    --iftp-ff-accent: #1a7efb;
+}
+
+#fluentform_modern_mount .iftp-ff-methods-list {
+    border: 1px solid var(--iftp-ff-line);
+    gap: 0;
+}
+
+#fluentform_modern_mount .iftp-ff-method-item {
+    background: var(--iftp-ff-surface);
+    color: var(--ff-text);
+    border-bottom: 1px solid var(--iftp-ff-line);
+}
+
+#fluentform_modern_mount .iftp-ff-method-item:last-child {
+    border-bottom: none;
+}
+
+#fluentform_modern_mount .iftp-ff-method-item--checked {
+    background: color-mix(in srgb, var(--iftp-ff-accent) 14%, var(--iftp-ff-surface));
+    color: var(--iftp-ff-accent);
+}
+
+#fluentform_modern_mount .iftp-ff-method-item .el-checkbox,
+#fluentform_modern_mount .iftp-ff-method-name {
+    color: inherit;
+}
+
+#fluentform_modern_mount .iftp-ff-method-account {
+    color: var(--iftp-ff-muted);
+}
+
+#fluentform_modern_mount .iftp-ff-method-item--checked .iftp-ff-method-account {
+    color: var(--iftp-ff-accent);
+}
+
+#fluentform_modern_mount .iftp-ff-method-item .el-checkbox__inner {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgb(var(--ff-stroke-sub-rgb));
+    border-radius: 4px;
+    background: transparent;
+}
+
+#fluentform_modern_mount .iftp-ff-method-item .el-checkbox__input.is-checked .el-checkbox__inner {
+    border-color: var(--iftp-ff-accent);
+    background: var(--iftp-ff-accent);
+}
+
+#fluentform_modern_mount .iftp-ff-method-item .el-checkbox__input.is-checked .el-checkbox__inner::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+#fluentform_modern_mount .iftp-ff-methods-empty,
+#fluentform_modern_mount .iftp-ff-methods-loading {
+    background: var(--iftp-ff-surface);
+    color: var(--iftp-ff-muted);
+    border: 1px solid var(--iftp-ff-line);
+}
+
+#fluentform_modern_mount .iftp-ff-spinner {
+    border: 2px solid var(--iftp-ff-line);
+    border-top-color: var(--iftp-ff-accent);
+}
+
+#fluentform_modern_mount .iftp-ff-default-select {
+    height: 36px;
+    border: 1px solid var(--iftp-ff-line) !important;
+    border-radius: 8px !important;
+    background: var(--iftp-ff-surface) !important;
+    color: var(--ff-text);
+}
+
+#fluentform_modern_mount .iftp-ff-default-select:focus {
+    border-color: var(--iftp-ff-accent) !important;
+}
+
+#fluentform_modern_mount .iftp-ff-activate-btn {
+    border: 1px solid var(--iftp-ff-accent) !important;
+    background: transparent !important;
+    color: var(--iftp-ff-accent) !important;
+}
+
+#fluentform_modern_mount .iftp-ff-activate-btn:hover:not(:disabled) {
+    background: var(--iftp-ff-accent) !important;
+    color: #fff !important;
+}
+
+#fluentform_modern_mount .iftp-ff-activate-btn--sent {
+    border-color: #46b450 !important;
+    color: #46b450 !important;
+}
+
+/* Method logos: ifthenpay's dark variant on Fluent Forms' dark theme. */
+.iftp-ff-logo--dark {
+    display: none;
+}
+
+.fluent_theme_dark .iftp-ff-logo--dark {
+    display: inline;
+}
+
+.fluent_theme_dark .iftp-ff-logo--light {
+    display: none;
+}

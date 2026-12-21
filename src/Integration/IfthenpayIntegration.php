@@ -731,6 +731,7 @@ class IfthenpayIntegration extends IntegrationManagerController {
 				'entity'    => $entity,
 				'label'     => (string) ( $method['Method'] ?? $entity ),
 				'image_url' => (string) ( $method['SmallImageUrl'] ?? $method['ImageUrl'] ?? '' ),
+				'image_url_dark' => (string) ( $method['SmallImageUrlDark'] ?? '' ),
 				'position'  => (int) ( $method['Position'] ?? 0 ),
 			);
 		}
@@ -834,6 +835,7 @@ class IfthenpayIntegration extends IntegrationManagerController {
 				'label'     => (string) ( $entry['label'] ?? $entity ),
 				'account'   => $account,
 				'image_url' => (string) ( $entry['image_url'] ?? '' ),
+				'image_url_dark' => (string) ( $entry['image_url_dark'] ?? '' ),
 			);
 		}
 
@@ -855,6 +857,7 @@ class IfthenpayIntegration extends IntegrationManagerController {
 			$label         = (string) ( $row['label'] ?? $entity );
 			$account       = (string) ( $row['account'] ?? '' );
 			$imageUrl      = (string) ( $row['image_url'] ?? '' );
+			$imageUrlDark  = (string) ( $row['image_url_dark'] ?? '' );
 			$isProvisioned = $account !== '';
 			$savedEntry    = is_array( $savedConfig[ $entity ] ?? null ) ? $savedConfig[ $entity ] : array();
 			$isChecked     = $isProvisioned && ! empty( $savedEntry['enabled'] );
@@ -878,9 +881,15 @@ class IfthenpayIntegration extends IntegrationManagerController {
 			$html .= '><span class="el-checkbox__inner"></span></span>';
 
 			if ( $imageUrl !== '' ) {
-				$html .= '<span class="iftp-ff-method-icon">'
-					. '<img src="' . esc_url( $imageUrl ) . '" alt="' . esc_attr( $label ) . '" loading="lazy">'
-					. '</span>';
+				// Fluent Forms 7 has a dark theme, so with a dark logo I print both and CSS shows one.
+				$html .= '<span class="iftp-ff-method-icon">';
+				if ( $imageUrlDark !== '' && $imageUrlDark !== $imageUrl ) {
+					$html .= '<img class="iftp-ff-logo iftp-ff-logo--light" src="' . esc_url( $imageUrl ) . '" alt="' . esc_attr( $label ) . '" loading="lazy">'
+						. '<img class="iftp-ff-logo iftp-ff-logo--dark" src="' . esc_url( $imageUrlDark ) . '" alt="" aria-hidden="true" loading="lazy">';
+				} else {
+					$html .= '<img class="iftp-ff-logo" src="' . esc_url( $imageUrl ) . '" alt="' . esc_attr( $label ) . '" loading="lazy">';
+				}
+				$html .= '</span>';
 			}
 
 			$html .= '<span class="el-checkbox__label iftp-ff-method-name">' . esc_html( $label ) . '</span>';

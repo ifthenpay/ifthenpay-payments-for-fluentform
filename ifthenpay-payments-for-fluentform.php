@@ -3,7 +3,7 @@
  * Plugin Name:       ifthenpay | Payments for Fluent Forms
  * Plugin URI:        https://ifthenpay.com
  * Description:       ifthenpay Pay by Link integration for Fluent Forms.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            ifthenpay
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IFTP_FF_VERSION', '1.0.0' );
+define( 'IFTP_FF_VERSION', '1.0.1' );
 define( 'IFTP_FF_FILE', __FILE__ );
 define( 'IFTP_FF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IFTP_FF_URL', plugin_dir_url( __FILE__ ) );
