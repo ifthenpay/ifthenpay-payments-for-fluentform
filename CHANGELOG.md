@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format loosely follows Keep a Changelog recommendations.
 
+## [Unreleased]
+
+### Fixed
+- Payment callbacks keep working after a plugin update. The callback URL is now fixed (`/iftp_ff_callback`), and the URLs with a version number (such as `/iftp_ff_1_0_0`) still work.
+
 ## v1.0.1 - 2026-12-21
 
 ### Added

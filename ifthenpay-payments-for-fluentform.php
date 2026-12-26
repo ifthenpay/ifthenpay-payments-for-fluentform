@@ -24,7 +24,7 @@ define( 'IFTP_FF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IFTP_FF_URL', plugin_dir_url( __FILE__ ) );
 
 
-define( 'IFTP_FF_CALLBACK_SLUG', 'iftp_ff_' . str_replace( '.', '_', IFTP_FF_VERSION ) );
+define( 'IFTP_FF_CALLBACK_SLUG', 'iftp_ff_callback' );
 
 
 spl_autoload_register(
@@ -42,11 +42,3 @@ spl_autoload_register(
 );
 
 add_action( 'plugins_loaded', array( 'ifthenpay\\FluentForm\\Plugin', 'boot' ), 11 );
-
-register_activation_hook(
-	__FILE__,
-	static function (): void {
-		add_rewrite_rule( IFTP_FF_CALLBACK_SLUG . '/?$', 'index.php?' . IFTP_FF_CALLBACK_SLUG . '=1', 'top' );
-		flush_rewrite_rules();
-	}
-);
