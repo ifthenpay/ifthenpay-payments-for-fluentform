@@ -71,7 +71,7 @@ class IfthenpayIntegration extends IntegrationManagerController {
 		add_filter( 'fluentform/save_integration_settings_' . $this->integrationKey, array( $this, 'enforceSingleFeed' ), 20, 2 );
 
 
-		add_rewrite_rule( IFTP_FF_CALLBACK_SLUG . '/?$', 'index.php?' . IFTP_FF_CALLBACK_SLUG . '=1', 'top' );
+		add_filter( 'request', array( $this, 'routeCallbackRequest' ) );
 		add_filter( 'query_vars', array( $this, 'registerCallbackQueryVar' ) );
 	}
 
@@ -638,6 +638,29 @@ class IfthenpayIntegration extends IntegrationManagerController {
 	public function registerCallbackQueryVar( array $vars ): array {
 		$vars[] = IFTP_FF_CALLBACK_SLUG;
 		return $vars;
+	}
+
+	/**
+	 * Routes a payment callback request to the callback handler.
+	 *
+	 * Accepts the fixed callback URL and the URLs of versions 1.0.0 and 1.0.1, which
+	 * contain the plugin version (for example `/iftp_ff_1_0_0`). The path is read from
+	 * the request, so the route works after a plugin update without a flush of the
+	 * rewrite rules.
+	 *
+	 * @param array<string, mixed> $queryVars
+	 * @return array<string, mixed>
+	 */
+	public function routeCallbackRequest( array $queryVars ): array {
+		global $wp;
+
+		$path = (string) $wp->request;
+
+		if ( $path !== IFTP_FF_CALLBACK_SLUG && ! preg_match( '/^iftp_ff_\d+(?:_\d+)*$/', $path ) ) {
+			return $queryVars;
+		}
+
+		return array( IFTP_FF_CALLBACK_SLUG => '1' );
 	}
 
 	private function buildWebhookUrl(): string {
